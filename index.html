@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripNest - Premium High-Tech Coastal & Extreme Nature Expeditions</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter for tech-forward readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Offline High-Resolution QR Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coastal: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              300: '#5EEAD4',
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0F766E', // Locked premium brand deep teal
+              700: '#115E59',
+              800: '#134E4A',
+              900: '#0F3C38',
+              950: '#042F2E',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 3s ease-in-out infinite;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-dark {
+      background: rgba(15, 118, 110, 0.05);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen selection:bg-coastal-500 selection:text-white relative">
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-[9999] border-b border-slate-200/60 shadow-sm pointer-events-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Brand with high-resolution main image and broken-link fallback -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <img src="image_2e509f.jpg" alt="TripNest Logo" class="w-12 h-12 rounded-full object-cover shadow-md border border-slate-100 group-hover:scale-105 transition-all duration-300" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F766E/ffffff?text=TN';">
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 block group-hover:text-coastal-600 transition-colors">TripNest</span>
+            <span class="text-[10px] uppercase tracking-widest text-coastal-600 font-bold block">Explore Securely</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+          <a href="#about" class="hover:text-coastal-600 transition-colors py-2">About Us</a>
+          <a href="#products" class="hover:text-coastal-600 transition-colors py-2">Products & Services</a>
+          <a href="#blueprints" class="hover:text-coastal-600 transition-colors py-2">Policies & Blueprints</a>
+          <a href="#training" class="hover:text-coastal-600 transition-colors py-2">CARE Academy</a>
+        </nav>
+
+        <!-- CTA & QR Controls -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button onclick="toggleQRModal()" class="flex items-center space-x-2 border-2 border-coastal-600 text-coastal-600 font-bold px-4 py-2.5 rounded-xl hover:bg-coastal-50 transition-all duration-300 text-sm">
+            <i class="fa-solid fa-qrcode text-lg"></i>
+            <span>GENERATE QR</span>
+          </button>
+          <button onclick="openBookingModal()" class="bg-coastal-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-coastal-700 shadow-md shadow-coastal-600/20 hover:shadow-lg hover:shadow-coastal-600/30 hover:-translate-y-0.5 transition-all duration-300 text-sm">
+            BOOK ESCAPE
+          </button>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <div class="md:hidden flex items-center space-x-3">
+          <button onclick="toggleQRModal()" class="text-coastal-600 p-2 hover:bg-coastal-50 rounded-lg">
+            <i class="fa-solid fa-qrcode text-xl"></i>
+          </button>
+          <button onclick="toggleMobileMenu()" class="text-slate-700 focus:outline-none p-2 rounded-lg hover:bg-slate-100 transition-colors">
+            <i class="fa-solid fa-bars text-2xl" id="menuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white/95 backdrop-blur-md absolute w-full left-0 shadow-lg px-4 pt-4 pb-6 space-y-3 z-50 transition-all duration-300">
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-slate-700 hover:bg-coastal-50 hover:text-coastal-600 font-semibold">About Us</a>
+      <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-slate-700 hover:bg-coastal-50 hover:text-coastal-600 font-semibold">Products & Services</a>
+      <a href="#blueprints" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-slate-700 hover:bg-coastal-50 hover:text-coastal-600 font-semibold">Policies & Blueprints</a>
+      <a href="#training" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-slate-700 hover:bg-coastal-50 hover:text-coastal-600 font-semibold">CARE Academy</a>
+      <div class="pt-4 border-t border-slate-100 flex flex-col space-y-3">
+        <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full bg-coastal-600 text-white font-bold py-3 rounded-xl hover:bg-coastal-700 transition-colors text-center text-sm shadow-md shadow-coastal-600/15">
+          BOOK ESCAPE
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO EXTREME SHOWCASE ================= -->
+  <section class="relative bg-gradient-to-b from-slate-900 to-coastal-950 text-white overflow-hidden py-24 sm:py-32">
+    <!-- Cyber Grid Map Overlay background -->
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#14b8a6_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-coastal-500 rounded-full blur-[140px] opacity-25"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-emerald-500 rounded-full blur-[140px] opacity-20"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+        <div class="inline-flex items-center space-x-2 bg-coastal-500/10 border border-coastal-500/30 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest text-coastal-400 uppercase">
+          <i class="fa-solid fa-shield-halved animate-pulse-slow"></i>
+          <span>Next-Generation Expeditions</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+          Prestige Wilderness. <br>
+          <span class="bg-gradient-to-r from-coastal-300 via-teal-200 to-emerald-300 bg-clip-text text-transparent">Impenetrable Tech Security.</span>
+        </h1>
+        <p class="text-slate-300 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          At TripNest, our systems combine custom submersible matrices, biometric smart helmet relays, and spatial mapping arrays with pure luxury, keeping you safe across extreme maritime and canopy systems.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#products" class="w-full sm:w-auto bg-gradient-to-r from-coastal-500 to-teal-600 text-white font-extrabold px-8 py-4 rounded-xl hover:shadow-xl hover:shadow-coastal-500/20 hover:-translate-y-0.5 transition-all duration-300 text-center">
+            Explore Premium Tours
+          </a>
+          <a href="#blueprints" class="w-full sm:w-auto bg-slate-800/80 border border-slate-700 text-slate-200 font-bold px-8 py-4 rounded-xl hover:bg-slate-800 hover:text-white transition-all duration-300 text-center">
+            Review Fail-Safe Blueprints
+          </a>
+        </div>
+      </div>
+
+      <!-- Real-Time Interactive Telemetry Grid Widget -->
+      <div class="lg:col-span-5">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-coastal-500 to-transparent"></div>
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+              <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-widest">Active Dispatch System</span>
+            </div>
+            <span id="telemetryTime" class="text-xs font-mono text-slate-500">INITIATING...</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Ocean Vessel Row -->
+            <div onclick="selectDispatchNode('Ocean')" class="group p-3 bg-slate-800/40 rounded-xl border border-slate-800/80 flex items-center justify-between hover:bg-coastal-950/40 hover:border-coastal-500/40 cursor-pointer transition-all duration-300">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-coastal-500/10 flex items-center justify-center text-coastal-400 group-hover:bg-coastal-500/20">
+                  <i class="fa-solid fa-ship"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200 group-hover:text-coastal-300">Deep-Sea Submersible</h4>
+                  <p class="text-[10px] text-slate-500 font-mono">ID: SUB-NEST-04</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono font-bold text-emerald-400">DEPLOYED</span>
+                <p class="text-[10px] text-slate-500 font-mono">Depth: 1,420m</p>
+              </div>
+            </div>
+
+            <!-- Cave Team Row -->
+            <div onclick="selectDispatchNode('Cave')" class="group p-3 bg-slate-800/40 rounded-xl border border-slate-800/80 flex items-center justify-between hover:bg-coastal-950/40 hover:border-coastal-500/40 cursor-pointer transition-all duration-300">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 group-hover:bg-teal-500/20">
+                  <i class="fa-solid fa-mountain"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200 group-hover:text-teal-300">Cave Sonar Relay</h4>
+                  <p class="text-[10px] text-slate-500 font-mono">ID: CAV-TELE-09</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono font-bold text-emerald-400">ACTIVE</span>
+                <p class="text-[10px] text-slate-500 font-mono">Telemetry: Normal</p>
+              </div>
+            </div>
+
+            <!-- Forest Cabin Row -->
+            <div onclick="selectDispatchNode('Forest')" class="group p-3 bg-slate-800/40 rounded-xl border border-slate-800/80 flex items-center justify-between hover:bg-coastal-950/40 hover:border-coastal-500/40 cursor-pointer transition-all duration-300">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/20">
+                  <i class="fa-solid fa-tree"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200 group-hover:text-emerald-300">Evergreen Platform</h4>
+                  <p class="text-[10px] text-slate-500 font-mono">ID: ECO-PLAT-12</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono font-bold text-coastal-400">SECURE</span>
+                <p class="text-[10px] text-slate-500 font-mono">Sensors: Armed</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="dispatchAlert" class="mt-4 p-3 bg-coastal-950/80 border border-coastal-500/30 rounded-xl text-center text-xs font-mono text-coastal-300">
+            Click on any platform above to run active status queries.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US: CORPORATE PILLARS ================= -->
+  <section id="about" class="py-24 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-coastal-600">Premium Foundations</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          The Pillars of TripNest Hospitality
+        </p>
+        <p class="text-slate-600 text-lg md:text-xl font-medium leading-relaxed max-w-3xl mx-auto pt-2">
+          We merge technological precision with nature's raw beauty to provide unparalleled comfort, security, and breathtaking exploration.
+        </p>
+      </div>
+
+      <!-- Vision & Mission Side-by-Side Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <!-- Vision Card -->
+        <div class="p-8 md:p-10 rounded-3xl bg-teal-50/30 border border-teal-100/60 hover:shadow-xl transition-all duration-300 flex flex-col items-start space-y-6">
+          <div class="w-12 h-12 rounded-xl bg-coastal-600 flex items-center justify-center text-white shadow-md shadow-coastal-600/20">
+            <i class="fa-solid fa-eye text-lg"></i>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-2xl font-bold text-slate-900">Our Vision</h3>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+              To be the global vanguard of ultra-secure, tech-enabled ecological exploration, making the world's most extreme natural environments safely accessible to everyone without compromising pristine ecosystems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mission Card -->
+        <div class="p-8 md:p-10 rounded-3xl bg-slate-900/[0.02] border border-slate-200/60 hover:shadow-xl transition-all duration-300 flex flex-col items-start space-y-6">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-md shadow-slate-950/20">
+            <i class="fa-solid fa-bolt text-lg"></i>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-2xl font-bold text-slate-900">Our Mission</h3>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+              To provide elite travelers with unprecedented adventures through a perfect synergy of uncompromising safety engineering, supreme luxury, and world-class hospitality services.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Trust Pillar -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 bg-coastal-100 rounded-xl flex items-center justify-center text-coastal-600 mb-6">
+              <i class="fa-solid fa-handshake-angle text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Unconditional Trust</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">
+              We pledge rigorous operational protocols. Every excursion runs under continuous satellite check-ins, audited procedures, and double-encrypted communication networks.
+            </p>
+          </div>
+          <div class="mt-6 pt-6 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-coastal-600">
+            <span>BRAND VALUE: TRUST</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <!-- Comfort Pillar -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 bg-coastal-100 rounded-xl flex items-center justify-center text-coastal-600 mb-6">
+              <i class="fa-solid fa-couch text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Sublime Comfort</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">
+              Rugged terrain doesn't imply physical discomfort. From climate-controlled panoramic marine cabins to acoustic noise-dampened dome beds, every asset has been designed to maximize physical rejuvenation.
+            </p>
+          </div>
+          <div class="mt-6 pt-6 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-coastal-600">
+            <span>BRAND VALUE: COMFORT</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <!-- Safety Pillar -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 bg-coastal-100 rounded-xl flex items-center justify-center text-coastal-600 mb-6">
+              <i class="fa-solid fa-user-shield text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Engineered Safety</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">
+              Our safety parameters operate via complete redundancy. With automated physical backup systems and professional medical telemetry, our response routes act independently.
+            </p>
+          </div>
+          <div class="mt-6 pt-6 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-coastal-600">
+            <span>BRAND VALUE: SAFETY</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS & SERVICES SECTION ================= -->
+  <section id="products" class="py-24 bg-slate-50 border-y border-slate-200/60 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-coastal-600">Elite Catalog</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          The 3 Premium Nature Tours
+        </p>
+        <p class="text-slate-500">
+          Focused exclusively on pristine, high-tech, and safely-monitored environments for unparalleled experiences.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Tour 1: Ocean -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col h-full">
+          <!-- Inline High-Tech SVG for Deep-Sea Submersible -->
+          <div class="relative h-64 bg-gradient-to-br from-coastal-950 to-slate-900 flex items-center justify-center overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="ocean-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2DD4BF" stroke-width="0.5"/>
+                </pattern>
+                <linearGradient id="sub-grad" x1="50" y1="100" x2="150" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0F766E"/>
+                  <stop offset="1" stop-color="#115E59"/>
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#ocean-grid)" />
+            </svg>
+            
+            <svg class="w-48 h-48 text-coastal-400 relative z-10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sonar Pulse Rings -->
+              <circle cx="100" cy="100" r="80" stroke="#14B8A6" stroke-width="1" stroke-dasharray="4 4" class="animate-pulse" />
+              <circle cx="100" cy="100" r="55" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="2 8" />
+              <!-- Submarine Base -->
+              <path d="M50 110 C50 85, 150 85, 150 110 C150 130, 50 130, 50 110 Z" fill="url(#sub-grad)" stroke="#2DD4BF" stroke-width="3" />
+              <!-- Glass Dome -->
+              <path d="M90 95 C100 80, 130 80, 140 95" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" />
+              <!-- Propulsion & Fin -->
+              <line x1="45" y1="110" x2="30" y2="110" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" />
+              <path d="M30 100 L30 120" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+              <!-- Corals & Undersea telemetry dots -->
+              <path d="M160 140 L165 120 L170 140 Z" fill="#14B8A6" opacity="0.5" />
+              <circle cx="170" cy="80" r="4" fill="#38BDF8" opacity="0.6"/>
+              <circle cx="155" cy="65" r="7" fill="#38BDF8" opacity="0.4"/>
+            </svg>
+            
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-coastal-600 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full z-20">
+              OCEAN TOUR
+            </span>
+          </div>
+          
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Deep-Sea Submersible Expedition</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Explore pristine coral reefs and deep-sea marine life inside custom-built submersible vessels with reinforced panoramic glass. Includes expert-led marine navigation paths and integrated surface buoyancy emergency systems.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="text-[10px] font-semibold text-coastal-700 bg-coastal-50 px-2.5 py-1 rounded-md border border-coastal-100">Buoyancy Airbags</span>
+                <span class="text-[10px] font-semibold text-coastal-700 bg-coastal-50 px-2.5 py-1 rounded-md border border-coastal-100">Panoramic Dome</span>
+                <span class="text-[10px] font-semibold text-coastal-700 bg-coastal-50 px-2.5 py-1 rounded-md border border-coastal-100">Ocean Guide</span>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">All-Inclusive</span>
+                <span class="text-2xl font-black text-slate-900">$650 - $850<span class="text-xs font-normal text-slate-400">/px</span></span>
+              </div>
+              <button onclick="openBookingModal('Deep-Sea Submersible Expedition')" class="bg-coastal-600 hover:bg-coastal-700 text-white font-bold px-4 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                Reserve Sea Spot
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour 2: Cave -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col h-full">
+          <!-- Inline High-Tech SVG for Cave Expedition -->
+          <div class="relative h-64 bg-gradient-to-br from-slate-950 to-slate-900 flex items-center justify-center overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-15" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cave-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <circle cx="15" cy="15" r="1" fill="#5EEAD4" />
+                </pattern>
+                <linearGradient id="beam-grad" x1="100" y1="135" x2="100" y2="65" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5EEAD4" stop-opacity="0.8"/>
+                  <stop offset="1" stop-color="#0F766E" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#cave-grid)" />
+            </svg>
+            
+            <svg class="w-48 h-48 text-teal-400 relative z-10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Rocky cave contours -->
+              <path d="M10 40 L40 70 L80 50 L120 85 L150 45 L190 75" stroke="#115E59" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M10 160 L50 135 L95 155 L135 125 L190 155" stroke="#115E59" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Holographic Telemetry Field -->
+              <path d="M100 130 L60 60 L140 60 Z" fill="url(#beam-grad)" opacity="0.3" />
+              <!-- Smart Helmet Node -->
+              <circle cx="100" cy="115" r="22" fill="#1E293B" stroke="#5EEAD4" stroke-width="3" />
+              <rect x="90" y="105" width="20" height="12" rx="3" fill="#0F766E" stroke="#5EEAD4" stroke-width="1.5" />
+              <circle cx="100" cy="115" r="35" stroke="#5EEAD4" stroke-width="1" stroke-dasharray="3 6" class="animate-pulse" />
+            </svg>
+            
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-teal-600 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full z-20">
+              CAVE & KARST
+            </span>
+          </div>
+          
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-bold text-slate-900 tracking-tight">High-Tech Cave & Karst Expedition</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Journey into spectacular hidden cavern systems and majestic karst mountains. Equipped with smart helmets, smart eco-lighting, and real-time underground cave-mapping technology connected directly to our surface safety hub.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-100">Smart Helmet</span>
+                <span class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-100">3D Sonar Mapping</span>
+                <span class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-100">Eco-Lighting</span>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">All-Inclusive</span>
+                <span class="text-2xl font-black text-slate-900">$1,500 - $1,800<span class="text-xs font-normal text-slate-400">/px</span></span>
+              </div>
+              <button onclick="openBookingModal('High-Tech Cave & Karst Expedition')" class="bg-coastal-600 hover:bg-coastal-700 text-white font-bold px-4 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                Reserve Cave Spot
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour 3: Forest -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col h-full">
+          <!-- Inline High-Tech SVG for Canopy Platform -->
+          <div class="relative h-64 bg-gradient-to-br from-emerald-950 to-slate-900 flex items-center justify-center overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="forest-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#10B981" stroke-width="0.5"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#forest-grid)" />
+            </svg>
+            
+            <svg class="w-48 h-48 text-emerald-400 relative z-10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Forest Trees -->
+              <path d="M25 150 L45 80 L65 150 Z" fill="#134E4A" opacity="0.6"/>
+              <path d="M145 150 L165 70 L185 150 Z" fill="#134E4A" opacity="0.6"/>
+              <!-- Canopy Platform Cable -->
+              <line x1="100" y1="20" x2="100" y2="90" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 2" />
+              <!-- High-tech Cabin module -->
+              <rect x="70" y="90" width="60" height="40" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="3" />
+              <rect x="80" y="100" width="40" height="20" rx="2" fill="#042F2E" />
+              <!-- Perimeter Tracking Ring -->
+              <circle cx="100" cy="110" r="50" stroke="#34D399" stroke-width="1" stroke-dasharray="5 5" class="animate-pulse" />
+              <circle cx="100" cy="110" r="15" fill="#10B981" opacity="0.15" />
+            </svg>
+            
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full z-20">
+              CANOPY FOREST
+            </span>
+          </div>
+          
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Evergreen Forest Platform</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Stay in a high-tech eco-cabin nestled safely among giant forest canopies, surrounded by digital security sensors, passive thermal barriers, and real-time wildlife monitoring systems.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">Eco-Cabin</span>
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">Thermal Tracker</span>
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">Forest Sensors</span>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Standard Stay</span>
+                <span class="text-2xl font-black text-slate-900">$550 - $750<span class="text-xs font-normal text-slate-400">/night</span></span>
+              </div>
+              <button onclick="openBookingModal('Evergreen Forest Platform')" class="bg-coastal-600 hover:bg-coastal-700 text-white font-bold px-4 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                Reserve Forest Spot
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICE BLUEPRINTS SECTION ================= -->
+  <section id="blueprints" class="py-24 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-coastal-600">Corporate Rigor</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          Operational Service Blueprints
+        </p>
+        <p class="text-slate-500">
+          Our service flows map actions before, during, and after every expedition to maintain fail-safe luxury.
+        </p>
+      </div>
+
+      <!-- Blueprint Switcher Tabs -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button onclick="switchBlueprint(1)" id="btn-bp1" class="px-6 py-3.5 rounded-xl font-bold transition-all duration-300 text-sm border-2 border-coastal-600 bg-coastal-600 text-white shadow-md">
+          Blueprint 1: Booking & Cancellation
+        </button>
+        <button onclick="switchBlueprint(2)" id="btn-bp2" class="px-6 py-3.5 rounded-xl font-bold transition-all duration-300 text-sm border-2 border-slate-200 text-slate-600 hover:border-coastal-600 hover:text-coastal-600 bg-slate-50">
+          Blueprint 2: Onboarding & Safety
+        </button>
+        <button onclick="switchBlueprint(3)" id="btn-bp3" class="px-6 py-3.5 rounded-xl font-bold transition-all duration-300 text-sm border-2 border-slate-200 text-slate-600 hover:border-coastal-600 hover:text-coastal-600 bg-slate-50">
+          Blueprint 3: Emergency Tech-Rescue
+        </button>
+      </div>
+
+      <!-- Blueprint Container -->
+      <div class="bg-slate-50 rounded-3xl border border-slate-200/60 p-6 md:p-10 shadow-xl relative overflow-hidden">
+        
+        <!-- Blueprint 1 Details -->
+        <div id="blueprint-content-1" class="space-y-10">
+          <div>
+            <div class="flex items-center space-x-3 mb-2">
+              <span class="px-2.5 py-1 bg-coastal-600/10 text-coastal-600 rounded-md text-xs font-bold uppercase">Booking Standards</span>
+              <span class="text-xs text-slate-400 font-mono">ID: SEC-BLUE-01</span>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900">Blueprint 1: Booking & Cancellation Procedure <span class="text-coastal-600">(MANDATORY)</span></h3>
+            <p class="text-slate-500 text-sm mt-1">Unified booking, scheduling, and modification pipeline applicable across all 3 luxury expeditions.</p>
+          </div>
+
+          <!-- Interactive Steps Diagram -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-12 z-0"></div>
+
+            <!-- Stage 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">1</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 1: Before Travel <span class="block text-xs text-slate-400 font-normal">(Initiate Booking)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Browses the 3 premium tours (Deep-Sea, Cave, Forest); Selects dates; Accepts flexible booking terms.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Validates booking dates; Confirms availability of high-tech equipment (submersibles/smart helmets); Registers payment.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">2</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 2: During Adjustment <span class="block text-xs text-slate-400 font-normal">(Schedule Adjustment)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Triggers "One-Click Reschedule" in the portal; Selects a new available date.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Recalculates equipment allocations; Updates local operation teams of the dynamic shifts.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">3</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 3: After Process <span class="block text-xs text-slate-400 font-normal">(Finalize Modification)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Downloads adjusted digital itineraries or receives refund confirmation.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Schedules refund logs; Dispatches automated satisfaction surveys.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary and Failure Diagnostic Box -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-200/60">
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Physical or Digital Evidence:</span>
+                <p class="text-sm font-semibold text-slate-700">Booking confirmation email, digital invoice, and in-app cancellation receipt.</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Main Customer Touchpoints:</span>
+                <p class="text-sm font-semibold text-slate-700">TripNest Web Portal, Payment Gateway Interface, Automated Email/SMS.</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/60">
+                <span class="text-xs uppercase font-bold text-amber-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Possible Service Problems (Failure Points):
+                </span>
+                <p class="text-xs text-amber-800 leading-relaxed font-medium">Payment gateway timeout; System double-booking a specific submersible/cabin slot.</p>
+              </div>
+              <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200/60">
+                <span class="text-xs uppercase font-bold text-emerald-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check mr-1.5"></i>Suggested Solutions:
+                </span>
+                <p class="text-xs text-emerald-800 leading-relaxed font-medium">Implement an "auto-save cart" feature to retain booking progress; Use real-time API inventory sync to prevent double-booking.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blueprint 2 Details -->
+        <div id="blueprint-content-2" class="space-y-10 hidden">
+          <div>
+            <div class="flex items-center space-x-3 mb-2">
+              <span class="px-2.5 py-1 bg-coastal-600/10 text-coastal-600 rounded-md text-xs font-bold uppercase">Pre-Tour Operations</span>
+              <span class="text-xs text-slate-400 font-mono">ID: SEC-BLUE-02</span>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900">Blueprint 2: High-Tech Onboarding & Safety Briefing <span class="text-coastal-600">(NEW)</span></h3>
+            <p class="text-slate-500 text-sm mt-1">Hardware orientation protocol (Submersibles, Helmets, Cabin Sensors) prior to departure.</p>
+          </div>
+
+          <!-- Interactive Steps Diagram -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-12 z-0"></div>
+
+            <!-- Stage 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">1</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 1: Gear Assignment</h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Arrives at the base station; Gets fitted for the Smart Helmet or enters the Submersible simulator.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Scans customer ID; Assigns specific tracking hardware (Helmet/Beacon) to the customer's digital profile.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">2</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 2: Active Training</h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Participates in the safety briefing; Tests the SOS button and 3D mapping features.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Explains automated airbag deployment (for sea) and sonar tracking (for caves); Verifies live sensor connections with the base station.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-coastal-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">3</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 3: Deployment Clearance</h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Signs the final digital safety waiver to begin the expedition.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-coastal-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Gives final clearance; Activates the live tracking dashboard for the specific tour route.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary and Failure Diagnostic Box -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-200/60">
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Physical or Digital Evidence:</span>
+                <p class="text-sm font-semibold text-slate-700">Signed digital safety waiver, personalized Smart Helmet / assigned tracking ID, Onboarding completion certificate.</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Main Customer Touchpoints:</span>
+                <p class="text-sm font-semibold text-slate-700">Base Station Reception, In-person Tech Guide, Interactive Safety Demo Screen.</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/60">
+                <span class="text-xs uppercase font-bold text-amber-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Possible Service Problems (Failure Points):
+                </span>
+                <p class="text-xs text-amber-800 leading-relaxed font-medium">Customer feels claustrophobic in the submersible simulator or helmet; Language barriers during technical instructions.</p>
+              </div>
+              <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200/60">
+                <span class="text-xs uppercase font-bold text-emerald-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check mr-1.5"></i>Suggested Solutions:
+                </span>
+                <p class="text-xs text-emerald-800 leading-relaxed font-medium">Offer a VR (Virtual Reality) pre-test to acclimatize customers; Provide visual safety manuals and automated audio guides in multiple languages.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blueprint 3 Details -->
+        <div id="blueprint-content-3" class="space-y-10 hidden">
+          <div>
+            <div class="flex items-center space-x-3 mb-2">
+              <span class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-md text-xs font-bold uppercase">Emergency Response</span>
+              <span class="text-xs text-slate-400 font-mono">ID: SEC-BLUE-03</span>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900">Blueprint 3: Emergency Tech-Rescue Procedure <span class="text-rose-600">(REVISED)</span></h3>
+            <p class="text-slate-500 text-sm mt-1">Emergency mitigation pipeline utilizing submersible buoyancy bladders, cavern sonar tracking, and canopy surveillance grids.</p>
+          </div>
+
+          <!-- Interactive Steps Diagram -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-12 z-0"></div>
+
+            <!-- Stage 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">1</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 1: Threat Detection <span class="block text-xs text-slate-400 font-normal">(Anomalous Threat Detection)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Presses the SOS button on the Smart Helmet, or the submersible detects abnormal water pressure/loss of contact.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">The system instantly triggers a "Red Alert" on the base station's 3D real-time sonar map / wildlife monitor.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">2</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 2: Automated & Response <span class="block text-xs text-slate-400 font-normal">(Active Containment Response)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Follows automated voice instructions from the helmet/cabin system (e.g., bracing for submersible airbag deployment to surface).</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Establishes instant emergency voice contact; Dispatches marine rescue boats or cave extraction teams to the exact coordinates.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative z-10 hover:-translate-y-1 transition-all duration-300">
+              <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md">3</div>
+              <h4 class="text-base font-bold text-slate-900 mb-2">Stage 3: Post-Rescue & Care <span class="block text-xs text-slate-400 font-normal">(Post-Extraction Care)</span></h4>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Customer Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Receives immediate on-site medical check; Relocates to safe accommodation.</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">Frontstage Actions:</span>
+                  <p class="text-xs text-slate-600 font-medium">Logs the incident data from the smart sensors; Processes medical claim paperwork for the customer.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary and Failure Diagnostic Box -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-200/60">
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Physical or Digital Evidence:</span>
+                <p class="text-sm font-semibold text-slate-700">Real-time 3D sonar/GPS tracking logs, automated incident report, post-incident medical claim paperwork.</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase font-bold text-slate-400 block tracking-wider mb-1">Main Customer Touchpoints:</span>
+                <p class="text-sm font-semibold text-slate-700">Smart Helmet Audio Interface, Submersible Emergency Console, In-cabin distress intercom.</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/60">
+                <span class="text-xs uppercase font-bold text-amber-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Possible Service Problems (Failure Points):
+                </span>
+                <p class="text-xs text-amber-800 leading-relaxed font-medium">Customer panics and ignores automated instructions; Sonar signal delays due to extreme cave depths.</p>
+              </div>
+              <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200/60">
+                <span class="text-xs uppercase font-bold text-emerald-700 block tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check mr-1.5"></i>Suggested Solutions:
+                </span>
+                <p class="text-xs text-emerald-800 leading-relaxed font-medium">Program the submersible/systems to automatically execute fail-safes (e.g., auto-surfacing) if the customer is unresponsive for 60 seconds; Deploy signal repeater nodes along deep cave routes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRAINING & ACADEMY SECTION ================= -->
+  <section id="training" class="py-24 bg-slate-50 border-t border-slate-200/60 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-coastal-600">Frontline Competency</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          CARE Academy: Customer-Service Training Protocol
+        </p>
+        <p class="text-slate-500">
+          Empowering our staff to resolve elite client requests with professional communication, empathy, and technological assurance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Side: Core Principles -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white p-8 rounded-3xl border border-slate-200/60 shadow-lg space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold text-coastal-600 uppercase tracking-wider block mb-1">Section I</span>
+              <h3 class="text-xl font-bold text-slate-900">Core Principles</h3>
+            </div>
+            
+            <div class="space-y-5">
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 rounded-lg bg-coastal-100 flex items-center justify-center font-bold text-coastal-600 shrink-0 text-xs">1</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Acknowledge & Validate</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">Immediately recognize the client's concern with deep empathy and validation.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 rounded-lg bg-coastal-100 flex items-center justify-center font-bold text-coastal-600 shrink-0 text-xs">2</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Tech-Driven Reassurance</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">Use real-time system data (telemetry, sonar, sensors) to verify the physical parameters of the situation.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 rounded-lg bg-coastal-100 flex items-center justify-center font-bold text-coastal-600 shrink-0 text-xs">3</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Swift Resolution</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">Provide clear, actionable, and remote calibrated solutions whenever possible.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center font-bold text-emerald-600 shrink-0 text-xs">4</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Proactive Follow-up</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">Confirm absolute satisfaction and keep active surveillance after the issue is resolved.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Sample Training Scenario -->
+        <div class="lg:col-span-7">
+          <div class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative">
+            <div class="absolute top-4 right-4 bg-coastal-500/10 border border-coastal-500/30 text-coastal-400 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase">
+              Section II: Practical Scenarios
+            </div>
+            
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs uppercase tracking-wider font-bold text-coastal-400 block mb-1">Interactive Script Module</span>
+                <h3 class="text-2xl font-bold tracking-tight" id="scenTitle">Scenario 01: Cancellation Request</h3>
+                
+                <!-- Scenario Selector Tabs -->
+                <div class="flex flex-wrap gap-2 mt-4 border-b border-slate-800 pb-4">
+                  <button onclick="selectTrainingScenario(1)" id="scen-btn-1" class="px-3 py-2 text-xs font-bold rounded-lg transition-all bg-coastal-500 text-white shadow-md">
+                    Scenario 01: Cancellation
+                  </button>
+                  <button onclick="selectTrainingScenario(2)" id="scen-btn-2" class="px-3 py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    Scenario 02: Confirmation
+                  </button>
+                  <button onclick="selectTrainingScenario(3)" id="scen-btn-3" class="px-3 py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    Scenario 03: Emergency
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-300 mt-4 leading-relaxed bg-slate-950 p-4 rounded-xl border border-slate-800" id="scenSituation">
+                  <strong>The Situation:</strong> A customer contacts the support center needing to cancel an upcoming tour due to an unexpected personal emergency and is requesting a full refund.
+                </p>
+              </div>
+
+              <!-- Interactive Simulator Panel -->
+              <div class="bg-slate-950 rounded-2xl border border-slate-800 p-5 min-h-[220px] flex flex-col justify-between">
+                <div id="simulationCard">
+                  <div class="flex items-center space-x-2 text-rose-400 text-xs font-mono mb-2 animate-pulse">
+                    <span class="w-2 h-2 bg-rose-500 rounded-full"></span>
+                    <span>STEP 1: EMPATHY & IMMEDIATE ACKNOWLEDGMENT</span>
+                  </div>
+                  <p class="text-sm text-slate-200 italic leading-relaxed">
+                    "I am so sorry to hear you are dealing with an unexpected emergency, [Customer Name]. Please know that your peace of mind is our priority, and I am here to help you navigate this process as easily as possible."
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2" id="scenStepButtons">
+                  <button id="step-btn-1" onclick="runSimulationStep(1)" class="px-3 py-2 bg-coastal-600 text-white text-xs font-bold rounded-lg shadow-md border border-coastal-500 transition-all scale-105">Step 1</button>
+                  <button id="step-btn-2" onclick="runSimulationStep(2)" class="px-3 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold rounded-lg border border-transparent transition-all">Step 2</button>
+                  <button id="step-btn-3" onclick="runSimulationStep(3)" class="px-3 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold rounded-lg border border-transparent transition-all">Step 3</button>
+                  <button id="step-btn-4" onclick="runSimulationStep(4)" class="px-3 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold rounded-lg border border-transparent transition-all">Step 4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2 text-white">
+          <div class="w-8 h-8 rounded-lg bg-coastal-600 flex items-center justify-center font-bold">T</div>
+          <span class="text-lg font-bold tracking-tight">TripNest</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          The ultimate safe explorer portal. Our structures comply with extreme marine, alpine, and canopy standards.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Core Offerings</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#products" class="hover:text-coastal-400 transition-colors">Deep-Sea Submersibles</a></li>
+          <li><a href="#products" class="hover:text-coastal-400 transition-colors">Cave Sonar Expeditions</a></li>
+          <li><a href="#products" class="hover:text-coastal-400 transition-colors">Evergreen Canopy Platforms</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Certifications</h4>
+        <ul class="space-y-2 text-xs text-slate-500">
+          <li>Deep-Sea Vessel Safety Code A-4</li>
+          <li>U-GPS Underground Positioning Spec</li>
+          <li>Thermal Wildfire Protection Compliant</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Newsletter</h4>
+        <div class="flex gap-2">
+          <input type="email" placeholder="Enter secure mail" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-coastal-500 w-full">
+          <button onclick="triggerToast('Successfully registered secure feed.')" class="bg-coastal-600 hover:bg-coastal-700 text-white font-bold px-4 rounded-lg text-xs transition-colors">
+            JOIN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-600">
+      <p>&copy; 2026 TripNest Corporation. All absolute system rights reserved.</p>
+      <div class="flex space-x-4 mt-4 md:mt-0">
+        <a href="#" class="hover:text-slate-400">Security Protocols</a>
+        <a href="#" class="hover:text-slate-400">Emergency Disclosures</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING ACTION CONTROLS ================= -->
+  <!-- Floating QR Trigger Widget -->
+  <button onclick="toggleQRModal()" class="fixed bottom-6 left-6 z-[999] bg-coastal-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-coastal-700 hover:scale-105 transition-all duration-300 group">
+    <i class="fa-solid fa-qrcode text-xl group-hover:rotate-12 transition-transform"></i>
+  </button>
+
+  <!-- Interactive Dynamic Toast Banner -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-[20000] translate-y-24 opacity-0 scale-95 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-800 flex items-center space-x-3">
+      <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <span id="toastMessage" class="text-xs font-semibold">Success message placeholder</span>
+    </div>
+  </div>
+
+  <!-- ================= DYNAMIC QR CODE DISPLAY MODAL ================= -->
+  <div id="qrModal" class="fixed inset-0 z-[10000] hidden">
+    <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md" onclick="toggleQRModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 relative overflow-hidden text-center space-y-6">
+        <button onclick="toggleQRModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="space-y-2">
+          <span class="text-[10px] bg-coastal-50 text-coastal-600 border border-coastal-200/50 rounded-full px-3 py-1 font-bold tracking-widest uppercase">
+            TripNest Secure Link Share
+          </span>
+          <h3 class="text-xl font-bold text-slate-900">Scan or Share Dynamic Link</h3>
+          <p class="text-xs text-slate-500">Scan this code with a mobile camera to view our secure expedition configurations directly.</p>
+        </div>
+
+        <!-- Render Canvas for QRious Dynamic Rendering -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/60 inline-flex items-center justify-center shadow-inner relative group">
+          <canvas id="qr-code-canvas" class="max-w-full h-auto rounded-lg shadow-sm"></canvas>
+        </div>
+
+        <div class="space-y-3">
+          <input type="text" id="share-link-input" readonly class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-mono text-center text-slate-600 focus:outline-none">
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="copyQRLink()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs transition-colors">
+              <i class="fa-solid fa-copy mr-1.5"></i>Copy Link
+            </button>
+            <button onclick="downloadQR()" class="bg-coastal-600 hover:bg-coastal-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors">
+              <i class="fa-solid fa-download mr-1.5"></i>Download QR
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOOKING & RESCHEDULING DOCK MODAL ================= -->
+  <div id="bookingModal" class="fixed inset-0 z-[10000] hidden">
+    <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md" onclick="closeBookingModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl p-4">
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-8 relative overflow-hidden space-y-6">
+        <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="space-y-2">
+          <h3 class="text-2xl font-black text-slate-900">Reserve Secure Excursion</h3>
+          <p class="text-xs text-slate-500">Submit your coordinates to schedule live smart-telemetry setups.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Selected Tour</label>
+            <select id="bookingTourSelect" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700 focus:outline-none focus:border-coastal-600 font-semibold">
+              <option value="Deep-Sea Submersible Expedition">Deep-Sea Submersible Expedition</option>
+              <option value="High-Tech Cave & Karst Expedition">High-Tech Cave & Karst Expedition</option>
+              <option value="Evergreen Forest Platform">Evergreen Forest Platform</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Full Name</label>
+            <input type="text" required placeholder="Explorer Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700 focus:outline-none focus:border-coastal-600 font-semibold">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Target Date</label>
+            <input type="date" required id="bookingDateInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700 focus:outline-none focus:border-coastal-600 font-semibold">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Emergency Contact Number</label>
+            <input type="tel" required placeholder="+1 (555) 019-2831" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700 focus:outline-none focus:border-coastal-600 font-semibold">
+          </div>
+        </div>
+
+        <div class="p-4 bg-coastal-50 border border-coastal-200/50 rounded-xl">
+          <span class="text-[10px] font-bold text-coastal-600 uppercase block mb-1">Flexibility Terms (Blueprint 1 Compliance)</span>
+          <p class="text-[10px] text-coastal-700 leading-relaxed font-medium">All reservations feature 100% free one-click rescheduling up to 48 hours prior to deployment, backed by automated API inventory checks.</p>
+        </div>
+
+        <div class="flex items-center space-x-3 pt-2">
+          <button type="button" onclick="closeBookingModal()" class="w-1/2 border-2 border-slate-200 text-slate-600 font-bold py-3.5 rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="w-1/2 bg-coastal-600 text-white font-bold py-3.5 rounded-xl text-xs hover:bg-coastal-700 shadow-md shadow-coastal-600/15 transition-all duration-300">
+            Confirm Booking
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= WEB APPLICATION LOGIC & HANDLERS ================= -->
+  <script>
+    // System Time and Dispatch UI Simulation
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('telemetryTime').textContent = now.toLocaleTimeString('en-US', { hour12: false }) + ' UTC';
+    }, 1000);
+
+    const dispatchAlertElement = document.getElementById('dispatchAlert');
+    function selectDispatchNode(nodeName) {
+      if (nodeName === 'Ocean') {
+        dispatchAlertElement.innerHTML = `<span class="text-emerald-400 font-bold">Vessel SUB-NEST-04 status:</span> Buoyancy tanks nominal. Live telemetry returning normal deepwater panoramic camera streams.`;
+      } else if (nodeName === 'Cave') {
+        dispatchAlertElement.innerHTML = `<span class="text-emerald-400 font-bold">Telemetry CAV-TELE-09 status:</span> Real-time 3D Sonar mapping active. Helmets registering live safety links.`;
+      } else if (nodeName === 'Forest') {
+        dispatchAlertElement.innerHTML = `<span class="text-coastal-400 font-bold">Platform ECO-PLAT-12 status:</span> Passive infrared safety screen fully armed. No wildlife movement detected in immediate proximity.`;
+      }
+    }
+
+    // Dynamic Scenario Data for CARE Academy Training Modules
+    const scenariosData = {
+      1: {
+        title: "Scenario 01: Cancellation Request",
+        situation: "A customer contacts the support center needing to cancel an upcoming tour due to an unexpected personal emergency and is requesting a full refund.",
+        steps: {
+          1: {
+            title: "STEP 1: EMPATHY & IMMEDIATE ACKNOWLEDGMENT",
+            text: `"I am so sorry to hear you are dealing with an unexpected emergency, [Customer Name]. Please know that your peace of mind is our priority, and I am here to help you navigate this process as easily as possible."`,
+            color: "text-rose-400"
+          },
+          2: {
+            title: "STEP 2: INVESTIGATION & FACT-BASED INFORMATION",
+            text: `"To help you immediately, could you please provide your booking ID? While our standard policy typically involves a cancellation fee, I have access to our emergency support guidelines. Given your situation, I can offer you a full refund to your original payment method or a full-value travel credit if you’d prefer to rebook for a later date. Which of these options would be best for you?"`,
+            color: "text-amber-400"
+          },
+          3: {
+            title: "STEP 3: PROBLEM-SOLVING & ACTION",
+            text: `"I have successfully processed that [refund/credit] for you. You will receive a confirmation email within the next few minutes. Is there anything else I can assist you with today?"`,
+            color: "text-emerald-400"
+          },
+          4: {
+            title: "STEP 4: PROACTIVE FOLLOW-UP",
+            text: `"I have noted your account to ensure no further automated emails regarding this tour are sent to you. We wish you the very best during this difficult time, and we hope to welcome you to TripNest in the future."`,
+            color: "text-emerald-300"
+          }
+        }
+      },
+      2: {
+        title: "Scenario 02: Booking Confirmation",
+        situation: "A customer is anxious because they have completed a payment for a trip but have not yet received their confirmation email, fearing their money was deducted without a confirmed booking.",
+        steps: {
+          1: {
+            title: "STEP 1: REASSURANCE & IMMEDIATE ACKNOWLEDGMENT",
+            text: `"Hello [Customer Name]. I understand how concerning it is not to see that confirmation arrive immediately, but please don't worry. Our payment gateway is highly secure, and if the funds have been deducted, the transaction has almost certainly been captured in our system. I am going to look into this for you right now."`,
+            color: "text-rose-400"
+          },
+          2: {
+            title: "STEP 2: INVESTIGATION & VERIFICATION",
+            text: `"Thank you for that booking ID. I can confirm your payment was received successfully and your reservation is fully secured in our system."`,
+            color: "text-amber-400"
+          },
+          3: {
+            title: "STEP 3: PROBLEM-SOLVING & ACTION",
+            text: `"It appears there was a slight delay in our automated mailing server. I have manually triggered a new confirmation email to be sent to your inbox immediately. Could you please check if it has arrived?"`,
+            color: "text-emerald-400"
+          },
+          4: {
+            title: "STEP 4: PROACTIVE FOLLOW-UP",
+            text: `"I see it has been delivered successfully. I have also attached a direct link to your digital itinerary in this chat for your convenience. Thank you for choosing TripNest, and please let me know if you need anything else!"`,
+            color: "text-emerald-300"
+          }
+        }
+      },
+      3: {
+        title: "Scenario 03: Emergency Support",
+        situation: "A guest currently on a trip contacts the support center in distress, reporting that weather conditions have suddenly turned dangerous, and they are seeking safety instructions.",
+        steps: {
+          1: {
+            title: "STEP 1: ASSESSMENT & IMMEDIATE INSTRUCTION",
+            text: `"[Guest Name], this is the TripNest Rapid Response Team. Please listen carefully: your safety is our absolute priority. Are you currently in a stable structure? If so, please remain inside and away from windows. I am pulling your GPS coordinates now."`,
+            color: "text-rose-400"
+          },
+          2: {
+            title: "STEP 2: INVESTIGATION & FACT-BASED REASSURANCE",
+            text: `"I have your location. I am currently coordinating with the local field guide who is closest to your sector. They are aware of the weather shift and are already initiating our standard safety protocol for your area."`,
+            color: "text-amber-400"
+          },
+          3: {
+            title: "STEP 3: PROBLEM-SOLVING & ACTION",
+            text: `"I have confirmed with the ground team that a transport vehicle is being dispatched to your location to bring you to a secure base camp. They will arrive in approximately 15 minutes. Please stay exactly where you are and keep your phone line open for updates."`,
+            color: "text-emerald-400"
+          },
+          4: {
+            title: "STEP 4: PROACTIVE FOLLOW-UP",
+            text: `"I am staying on this line with you until you are in the vehicle. The ground team is just around the corner, and I will be monitoring your safety until you are confirmed to be at the base camp. You are doing great; we are almost there."`,
+            color: "text-emerald-300"
+          }
+        }
+      }
+    };
+
+    let activeScenario = 1;
+    let activeStep = 1;
+
+    // Changes the scenario category (01, 02, or 03) and updates text and steps
+    function selectTrainingScenario(scenNum) {
+      activeScenario = scenNum;
+      activeStep = 1; // reset step to 1
+      
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`scen-btn-${i}`);
+        if (i === scenNum) {
+          btn.className = "px-3 py-2 text-xs font-bold rounded-lg transition-all bg-coastal-500 text-white shadow-md";
+        } else {
+          btn.className = "px-3 py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-slate-300 hover:bg-slate-700";
+        }
+      }
+      
+      updateTrainingUI();
+    }
+
+    // Runs a specific step within the currently active scenario category
+    function runSimulationStep(stepNum) {
+      activeStep = stepNum;
+      updateTrainingUI();
+    }
+
+    // Syncs values from variables to the DOM nodes
+    function updateTrainingUI() {
+      const data = scenariosData[activeScenario];
+      const stepData = data.steps[activeStep];
+      
+      document.getElementById('scenTitle').textContent = data.title;
+      document.getElementById('scenSituation').innerHTML = `<strong>The Situation:</strong> ${data.situation}`;
+      
+      document.getElementById('simulationCard').innerHTML = `
+        <div class="flex items-center space-x-2 ${stepData.color} text-xs font-mono mb-2">
+          <span class="w-2 h-2 bg-current rounded-full animate-ping"></span>
+          <span>${stepData.title}</span>
+        </div>
+        <p class="text-sm text-slate-200 italic leading-relaxed">
+          ${stepData.text}
+        </p>
+      `;
+      
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (i === activeStep) {
+          btn.className = "px-3 py-2 bg-coastal-600 text-white text-xs font-bold rounded-lg shadow-md border border-coastal-500 transition-all scale-105";
+        } else {
+          btn.className = "px-3 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold rounded-lg border border-transparent transition-all";
+        }
+      }
+    }
+
+    // Blueprint Tab Switcher Logic
+    function switchBlueprint(index) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`btn-bp${i}`);
+        const content = document.getElementById(`blueprint-content-${i}`);
+        
+        btn.className = "px-6 py-3.5 rounded-xl font-bold transition-all duration-300 text-sm border-2 border-slate-200 text-slate-600 hover:border-coastal-600 hover:text-coastal-600 bg-slate-50";
+        content.classList.add('hidden');
+      }
+
+      const activeBtn = document.getElementById(`btn-bp${index}`);
+      const activeContent = document.getElementById(`blueprint-content-${index}`);
+      
+      activeBtn.className = "px-6 py-3.5 rounded-xl font-bold transition-all duration-300 text-sm border-2 border-coastal-600 bg-coastal-600 text-white shadow-md";
+      activeContent.classList.remove('hidden');
+    }
+
+    // Modal and Toast State Controls
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    const bookingModal = document.getElementById('bookingModal');
+    function openBookingModal(tourName = '') {
+      if (tourName) {
+        document.getElementById('bookingTourSelect').value = tourName;
+      }
+      bookingModal.classList.remove('hidden');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDateInput').min = today;
+    }
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      closeBookingModal();
+      triggerToast("Secure tour slot booked successfully!");
+    }
+
+    const toastElement = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+    let toastTimeout;
+    function triggerToast(message) {
+      clearTimeout(toastTimeout);
+      toastMsg.innerText = message;
+      toastElement.classList.remove('translate-y-24', 'opacity-0', 'scale-95');
+      toastElement.classList.add('translate-y-0', 'opacity-100', 'scale-100');
+      
+      toastTimeout = setTimeout(() => {
+        toastElement.classList.remove('translate-y-0', 'opacity-100', 'scale-100');
+        toastElement.classList.add('translate-y-24', 'opacity-0', 'scale-95');
+      }, 3000);
+    }
+
+    // Secure QR Modal Controls
+    const qrModal = document.getElementById('qrModal');
+    let qrGeneratorInstance = null;
+
+    function toggleQRModal() {
+      qrModal.classList.toggle('hidden');
+      if (!qrModal.classList.contains('hidden')) {
+        const shareLink = window.location.href;
+        document.getElementById('share-link-input').value = shareLink;
+        
+        if (!qrGeneratorInstance) {
+          qrGeneratorInstance = new QRious({
+            element: document.getElementById('qr-code-canvas'),
+            value: shareLink,
+            size: 200,
+            background: '#ffffff',
+            foreground: '#0F766E', // Standard Coastal Teal
+            level: 'H'
+          });
+        } else {
+          qrGeneratorInstance.value = shareLink;
+        }
+      }
+    }
+
+    // Copy QR Link (Safe iframe implementation)
+    function copyQRLink() {
+      const shareInput = document.getElementById('share-link-input');
+      try {
+        navigator.clipboard.writeText(shareInput.value)
+          .then(() => {
+            triggerToast("Secure URL copied directly to clipboard!");
+          })
+          .catch(() => {
+            fallbackCopy(shareInput);
+          });
+      } catch (err) {
+        fallbackCopy(shareInput);
+      }
+    }
+
+    function fallbackCopy(inputElement) {
+      inputElement.select();
+      inputElement.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      triggerToast("Secure URL copied directly to clipboard (Fallback)!");
+    }
+
+    // Download QR Code direct canvas extraction
+    function downloadQR() {
+      try {
+        const canvas = document.getElementById('qr-code-canvas');
+        const dataURL = canvas.toDataURL("image/png");
+        const downloadLink = document.createElement('a');
+        downloadLink.href = dataURL;
+        downloadLink.download = "TripNest_Secure_Excursion_QR.png";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        triggerToast("QR download triggered successfully.");
+      } catch (error) {
+        triggerToast("Download restricted by environment configuration.");
+      }
+    }
+  </script>
+</body>
+</html>
